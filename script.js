@@ -58,11 +58,41 @@ function agregarOnda() {
   }
 
   onda.color = panel.querySelector('[name="colorOnda"]');
-  onda.color.value = coloresIniciales[ondas.length];
+  onda.color.value = coloresIniciales.find(
+    (color) => !ondas.some((otraOnda) => otraOnda.color.value === color),
+  );
+
+  const botonQuitar = document.createElement("button");
+  botonQuitar.type = "button";
+  botonQuitar.className = "quitar-onda";
+  botonQuitar.textContent = "Quitar onda";
+
+  botonQuitar.addEventListener("click", () => {
+    if (ondas.length <= 1) return;
+
+    ondas.splice(ondas.indexOf(onda), 1);
+    panel.remove();
+
+    for (const [indice, seccion] of Array.from(listaOndas.children).entries()) {
+      seccion.querySelector("h2").textContent = `Onda ${indice + 1}`;
+    }
+
+    actualizarBotonesOndas();
+  });
+
+  panel.append(botonQuitar);
 
   ondas.push(onda);
   listaOndas.append(panel);
+  actualizarBotonesOndas();
+}
+
+function actualizarBotonesOndas() {
   botonAgregar.disabled = ondas.length >= maximoOndas;
+
+  for (const boton of listaOndas.querySelectorAll(".quitar-onda")) {
+    boton.disabled = ondas.length <= 1;
+  }
 }
 
 function animar() {
