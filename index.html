@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
 
     <h1 class="titulo">Simulador de Ondas</h1>
@@ -14,12 +16,23 @@
     <canvas id="lienzo" width="800" height="400"></canvas>
 
     <div class="controles">
-        <label>Amplitud: <input type="range" id="amplitud" min="10" max="150" value="80"></label>
+        <form id="formAmplitud">
+            <label>
+                Amplitud
+                <input type="range" id="amplitud" min="10" max="150" step="1" value="80">
+            </label>
+
+            <input type="number" id="amplitudNumero" aria-label="Valor de amplitud" min="10" max="150" step="1"
+                value="80" required>
+
+            <button type="submit">Aplicar</button>
+        </form>
         <label>Longitud de Onda: <input type="range" id="longitud" min="50" max="400" value="200"></label>
         <label>Frecuencia: <input type="range" id="frecuencia" min="0.1" max="3" step="0.1" value="1"></label>
     </div>
 
     <p>Integrantes: Jeremias Souto y Delfina Basso</p>
-    
+
 </body>
+
 </html>

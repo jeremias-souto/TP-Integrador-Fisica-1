@@ -6,6 +6,20 @@ const inputAmplitud = document.getElementById("amplitud");
 const inputLambda = document.getElementById("longitud");
 const inputFrecuencia = document.getElementById("frecuencia");
 
+const inputAmplitudNumero = document.getElementById("amplitudNumero");
+
+inputAmplitud.addEventListener("input", () => {
+  inputAmplitudNumero.value = inputAmplitud.value;
+});
+
+const formAmplitud = document.getElementById("formAmplitud");
+
+formAmplitud.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  inputAmplitud.value = inputAmplitudNumero.value;
+});
+
+
 let tiempo = 0;
 
 function dibujarEjes() {
