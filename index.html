@@ -15,33 +15,41 @@
 
     <canvas id="lienzo" width="800" height="400"></canvas>
 
-    <div id="listaOndas"></div>
+    <div class="encabezado-ondas" aria-hidden="true">
+        <span></span>
+        <span>Amplitud</span>
+        <span>Longitud de onda</span>
+        <span>Frecuencia</span>
+        <span>Color</span>
+        <span></span>
+    </div>
 
+    <div id="listaOndas"></div>
     <button type="button" id="agregarOnda">Agregar onda</button>
     <small>(Máximo 3 ondas)</small>
 
     <template id="plantillaOnda">
         <div class="controles">
             <form>
-                <label>Amplitud<input type="range" name="amplitud" min="10" max="150" step="1" value="80"></label>
+                <label><input type="range" name="amplitud" aria-label="Amplitud" min="10" max="150" step="1" value="80"></label>
                 <input type="number" name="amplitudNumero" aria-label="Valor de amplitud" min="10" max="150" step="1"
                     value="80" required>
                 <button type="submit">Aplicar</button>
             </form>
             <form>
-                <label>Longitud de onda<input type="range" name="longitud" min="50" max="400" step="1"
+                <label><input type="range" name="longitud" aria-label="Longitud" min="50" max="400" step="1"
                         value="200"></label>
                 <input type="number" name="longitudNumero" aria-label="Valor de longitud de onda" min="50" max="400"
                     step="1" value="200" required>
                 <button type="submit">Aplicar</button>
             </form>
             <form>
-                <label>Frecuencia<input type="range" name="frecuencia" min="0.1" max="3" step="0.1" value="1"></label>
+                <label><input type="range" name="frecuencia" aria-label="Frecuencia" min="0.1" max="3" step="0.1" value="1"></label>
                 <input type="number" name="frecuenciaNumero" aria-label="Valor de frecuencia en Hz" min="0.1" max="3"
                     step="0.1" value="1" required>
                 <button type="submit">Aplicar</button>
             </form>
-            <label>Color de la onda<input type="color" name="colorOnda" value="#00ffcc"></label>
+            <label><input type="color" name="colorOnda" aria-label="Color de la onda" value="#00ffcc"></label>
         </div>
     </template>
     <footer class="pie">
