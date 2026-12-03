@@ -5,6 +5,7 @@ const ctx = canvas.getContext("2d");
 const inputAmplitud = document.getElementById("amplitud");
 const inputLambda = document.getElementById("longitud");
 const inputFrecuencia = document.getElementById("frecuencia");
+const inputColorOnda = document.getElementById("colorOnda");
 
 // amplitud
 const inputAmplitudNumero = document.getElementById("amplitudNumero");
@@ -31,6 +32,19 @@ inputLambda.addEventListener("input", () => {
 formLongitud.addEventListener("submit", (evento) => {
   evento.preventDefault();
   inputLambda.value = inputLongitudNumero.value;
+});
+
+// frecuencia
+const formFrecuencia = document.getElementById("formFrecuencia");
+const inputFrecuenciaNumero = document.getElementById("frecuenciaNumero");
+
+inputFrecuencia.addEventListener("input", () => {
+  inputFrecuenciaNumero.value = inputFrecuencia.value;
+});
+
+formFrecuencia.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  inputFrecuencia.value = inputFrecuenciaNumero.value;
 });
 
 let tiempo = 0;
@@ -68,7 +82,7 @@ function animar() {
   const centroY = canvas.height / 2;
 
   // Dibujar la onda
-  ctx.strokeStyle = "#00ffcc";
+  ctx.strokeStyle = inputColorOnda.value;
   ctx.lineWidth = 2.5;
   ctx.beginPath();
 
