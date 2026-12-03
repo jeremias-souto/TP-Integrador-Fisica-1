@@ -6,6 +6,7 @@ const inputAmplitud = document.getElementById("amplitud");
 const inputLambda = document.getElementById("longitud");
 const inputFrecuencia = document.getElementById("frecuencia");
 
+// amplitud
 const inputAmplitudNumero = document.getElementById("amplitudNumero");
 
 inputAmplitud.addEventListener("input", () => {
@@ -19,6 +20,18 @@ formAmplitud.addEventListener("submit", (evento) => {
   inputAmplitud.value = inputAmplitudNumero.value;
 });
 
+//longitud
+const formLongitud = document.getElementById("formLongitud");
+const inputLongitudNumero = document.getElementById("longitudNumero");
+
+inputLambda.addEventListener("input", () => {
+  inputLongitudNumero.value = inputLambda.value;
+});
+
+formLongitud.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  inputLambda.value = inputLongitudNumero.value;
+});
 
 let tiempo = 0;
 
