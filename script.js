@@ -1,52 +1,6 @@
 const canvas = document.getElementById("lienzo");
 const ctx = canvas.getContext("2d");
 
-// Referencias a los inputs
-const inputAmplitud = document.getElementById("amplitud");
-const inputLambda = document.getElementById("longitud");
-const inputFrecuencia = document.getElementById("frecuencia");
-const inputColorOnda = document.getElementById("colorOnda");
-
-// amplitud
-const inputAmplitudNumero = document.getElementById("amplitudNumero");
-
-inputAmplitud.addEventListener("input", () => {
-  inputAmplitudNumero.value = inputAmplitud.value;
-});
-
-const formAmplitud = document.getElementById("formAmplitud");
-
-formAmplitud.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-  inputAmplitud.value = inputAmplitudNumero.value;
-});
-
-//longitud
-const formLongitud = document.getElementById("formLongitud");
-const inputLongitudNumero = document.getElementById("longitudNumero");
-
-inputLambda.addEventListener("input", () => {
-  inputLongitudNumero.value = inputLambda.value;
-});
-
-formLongitud.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-  inputLambda.value = inputLongitudNumero.value;
-});
-
-// frecuencia
-const formFrecuencia = document.getElementById("formFrecuencia");
-const inputFrecuenciaNumero = document.getElementById("frecuenciaNumero");
-
-inputFrecuencia.addEventListener("input", () => {
-  inputFrecuenciaNumero.value = inputFrecuencia.value;
-});
-
-formFrecuencia.addEventListener("submit", (evento) => {
-  evento.preventDefault();
-  inputFrecuencia.value = inputFrecuenciaNumero.value;
-});
-
 let tiempo = 0;
 
 function dibujarEjes() {
@@ -68,37 +22,99 @@ function dibujarEjes() {
   ctx.fillText("Eje Y", 48, 22);
 }
 
+const listaOndas = document.getElementById("listaOndas");
+const plantillaOnda = document.getElementById("plantillaOnda");
+const botonAgregar = document.getElementById("agregarOnda");
+
+const maximoOndas = 3;
+const coloresIniciales = ["#00ffcc", "#ffb347", "#a78bfa"];
+const ondas = [];
+
+function agregarOnda() {
+  if (ondas.length >= maximoOndas) return;
+
+  const panel = document.createElement("section");
+  const titulo = document.createElement("h2");
+  titulo.textContent = "Onda " + (ondas.length + 1);
+
+  panel.append(titulo, plantillaOnda.content.cloneNode(true));
+
+  const onda = {};
+
+  for (const parametro of ["amplitud", "longitud", "frecuencia"]) {
+    const barra = panel.querySelector(`[name="${parametro}"]`);
+    const numero = panel.querySelector(`[name="${parametro}Numero"]`);
+
+    barra.addEventListener("input", () => {
+      numero.value = barra.value;
+    });
+
+    numero.form.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      barra.value = numero.value;
+    });
+
+    onda[parametro] = barra;
+  }
+
+  onda.color = panel.querySelector('[name="colorOnda"]');
+  onda.color.value = coloresIniciales[ondas.length];
+
+  ondas.push(onda);
+  listaOndas.append(panel);
+  botonAgregar.disabled = ondas.length >= maximoOndas;
+}
+
 function animar() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   dibujarEjes();
 
   // Leer parámetros actuales
-  const A = parseFloat(inputAmplitud.value);
-  const lambda = parseFloat(inputLambda.value);
-  const f = parseFloat(inputFrecuencia.value);
+  const grupos = new Map();
 
-  const k = (2 * Math.PI) / lambda;
-  const omega = 2 * Math.PI * f;
-  const centroY = canvas.height / 2;
+  for (const onda of ondas) {
+    const amplitud = onda.amplitud.valueAsNumber;
+    const longitud = onda.longitud.valueAsNumber;
+    const frecuencia = onda.frecuencia.valueAsNumber;
+    const clave = [amplitud, longitud, frecuencia].join("|");
 
-  // Dibujar la onda
-  ctx.strokeStyle = inputColorOnda.value;
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-
-  for (let x = 0; x < canvas.width; x++) {
-    const y = A * Math.sin(k * x - omega * tiempo);
-    if (x === 0) {
-      ctx.moveTo(x, centroY - y);
-    } else {
-      ctx.lineTo(x, centroY - y);
+    if (!grupos.has(clave)) {
+      grupos.set(clave, { amplitud, longitud, frecuencia, colores: [] });
     }
+
+    grupos.get(clave).colores.push(onda.color.value);
   }
-  ctx.stroke();
+
+  const centroY = canvas.height / 2;
+  const turnoColor = Math.floor(performance.now() / 600);
+  // Dibujar la onda
+  ctx.lineWidth = 2.5;
+
+  for (const { amplitud, longitud, frecuencia, colores } of grupos.values()) {
+    const k = (2 * Math.PI) / longitud;
+    const omega = 2 * Math.PI * frecuencia;
+
+    ctx.beginPath();
+
+    for (let x = 0; x < canvas.width; x++) {
+      const y = amplitud * Math.sin(k * x - omega * tiempo);
+
+      if (x === 0) {
+        ctx.moveTo(x, centroY - y);
+      } else {
+        ctx.lineTo(x, centroY - y);
+      }
+    }
+
+    ctx.strokeStyle = colores[turnoColor % colores.length];
+    ctx.stroke();
+  }
 
   // Avanzar el tiempo (asumiendo ~60 FPS -> dt ≈ 0.016s)
   tiempo += 0.016;
   requestAnimationFrame(animar);
 }
 
+botonAgregar.addEventListener("click", agregarOnda);
+agregarOnda();
 animar();
