@@ -45,6 +45,12 @@ button:hover {
     height: 35px;
 }
 
+#input-color {
+    cursor: pointer;
+    border: 2px solid #fff;
+    border-radius: 5px;
+}
+
 canvas {
     background-color: #1a1a1a;
     border: 1px solid #444;
