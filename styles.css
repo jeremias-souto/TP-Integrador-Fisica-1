@@ -18,6 +18,33 @@ body {
     min-height: 100vh;
 }
 
+#input-num {
+    font-size: 15px;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+button {
+    cursor: pointer;
+    font-size: 15px;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    background-color: #fff;
+    transition: ease-in-out;
+    transition-duration: .25s;
+}
+
+button:hover {
+    border: 2px solid #ccc;
+    background-color: #ccc;
+}
+
+#agregarOnda {
+    width: 165px;
+    height: 35px;
+}
+
 canvas {
     background-color: #1a1a1a;
     border: 1px solid #444;
