@@ -41,7 +41,7 @@ function agregarOnda() {
 
   const onda = {};
 
-  for (const parametro of ["amplitud", "longitud", "frecuencia"]) {
+  for (const parametro of ["amplitud", "longitud", "frecuencia", "fase"]) {
     const barra = panel.querySelector(`[name="${parametro}"]`);
     const numero = panel.querySelector(`[name="${parametro}Numero"]`);
 
@@ -106,10 +106,11 @@ function animar() {
     const amplitud = onda.amplitud.valueAsNumber;
     const longitud = onda.longitud.valueAsNumber;
     const frecuencia = onda.frecuencia.valueAsNumber;
-    const clave = [amplitud, longitud, frecuencia].join("|");
+    const fase = onda.fase.valueAsNumber % 360;
+    const clave = [amplitud, longitud, frecuencia, fase].join("|");
 
     if (!grupos.has(clave)) {
-      grupos.set(clave, { amplitud, longitud, frecuencia, colores: [] });
+      grupos.set(clave, { amplitud, longitud, frecuencia, fase, colores: [] });
     }
 
     grupos.get(clave).colores.push(onda.color.value);
@@ -120,14 +121,21 @@ function animar() {
   // Dibujar la onda
   ctx.lineWidth = 2.5;
 
-  for (const { amplitud, longitud, frecuencia, colores } of grupos.values()) {
+  for (const {
+    amplitud,
+    longitud,
+    frecuencia,
+    fase,
+    colores,
+  } of grupos.values()) {
     const k = (2 * Math.PI) / longitud;
     const omega = 2 * Math.PI * frecuencia;
+    const faseRadianes = (fase * Math.PI) / 180;
 
     ctx.beginPath();
 
     for (let x = 0; x < canvas.width; x++) {
-      const y = amplitud * Math.sin(k * x - omega * tiempo);
+      const y = amplitud * Math.sin(k * x - omega * tiempo + faseRadianes);
 
       if (x === 0) {
         ctx.moveTo(x, centroY - y);

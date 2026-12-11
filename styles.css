@@ -18,13 +18,6 @@ body {
     min-height: 100vh;
 }
 
-#input-num {
-    font-size: 15px;
-    border: 2px solid #fff;
-    border-radius: 5px;
-    background-color: #fff;
-}
-
 button {
     cursor: pointer;
     font-size: 15px;
@@ -88,6 +81,10 @@ canvas {
 .controles > form > input[type="number"] {
     width: 100%;
     box-sizing: border-box;
+    font-size: 15px;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    background-color: #fff;
 }
 
 #agregarOnda {
@@ -98,7 +95,7 @@ canvas {
 .encabezado-ondas,
 #listaOndas > section {
     display: grid;
-    grid-template-columns: 90px repeat(3, 150px) 110px 90px;
+    grid-template-columns: 90px repeat(4, 150px) 110px 90px;
     gap: 16px;
     align-items: center;
 }
